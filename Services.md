@@ -1,6 +1,6 @@
 # Creating a service
 Just include the suffix `Service` on your class and `@Inject` annotation
-It'll be instantiated (just one time, as it is a Singleton service) and injected everywhere it's called.
+It'll be instantiated (just one time, as it is a Singleton service) and injected everywhere it's called. Not necessary to register it anywhere.
 
 ## Example Services
 ```java
