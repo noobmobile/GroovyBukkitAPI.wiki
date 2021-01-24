@@ -10,7 +10,9 @@ class ItemService {
 	// will be automatically setted to our Main class
 	Terminal main
 
-	// unfortunately we need to use this (optional) method if we want something like a constructor. This ocurrs the body of a constructor it's immediately executed when the object is instantiated, so this method it's called after the dependency injection.
+	// unfortunately we need to use this (optional) method if we want something like a constructor.
+	// This ocurrs the body of a constructor it's immediately executed when the object is instantiated,
+	// so this method it's called after the dependency injection.
 	void init(){
 		debug "hey i'm a service from $main.name"
 	}
@@ -34,7 +36,7 @@ class StupidServiceExampleCommand{
 	Terminal main
 	ItemService itemService
 
-	def diamond = {Context context -> 
+	def isthisacoolitem = {Context context -> 
 		def player = context.player()
 		player.sendMessage(itemService.isACoolItem(player.itemInHand) ? "You're holding a cool item" : "You're not holding a cool item :(")
 	}
