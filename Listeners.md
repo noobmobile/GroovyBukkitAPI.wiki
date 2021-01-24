@@ -1,6 +1,7 @@
 # Creating a listener
 Nothing special about it, almost identical to registering listeners on default bukkit. But you don't need to register/instance it anywhere.
-Just include the suffix `Listener` to your class.
+Just include the suffix `Listener` to your class. 
+Every closure in the class will be considered a Listener, and first parameter will be the Event being listened.
 
 ```java
 @Inject
