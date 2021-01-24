@@ -17,19 +17,19 @@ You can set the events settings just like the bukkit `@EventHandler`, but instea
 @Inject
 class TestListener {
 
-	@EventSetting(priority = EventPriority.HIGHEST)
+    @EventSetting(priority = EventPriority.HIGHEST)
     def onBreak = { BlockBreakEvent event ->
-    	// at highest priority
+        // at highest priority
     }
 
     @EventSetting(ignoreCancelled = true)
-	def onBreak = { BlockBreakEvent event ->
-    	// ignoring cancelled events
+    def onBreak = { BlockBreakEvent event ->
+        // ignoring cancelled events
     }
 
-	@EventSetting(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-	def onBreak = { BlockBreakEvent event ->
-    	// at highest priority & ignoring cancelled events
+    @EventSetting(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    def onBreak = { BlockBreakEvent event ->
+        // at highest priority & ignoring cancelled events
     }
 
 }
