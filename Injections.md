@@ -7,11 +7,24 @@ Every field with the name of `main` will be setted the instance of our Main clas
 Every field with the suffix `Service` will be instantiated and injected. Every `Service ` it's just instantiated one time and its reference  is kept in our Main class.
 ## Command and Listener
 Commands and listeners are automatically instantiated and registered in Bukkit.
+## Configurations
+Every `FileConfiguration` field will create a config (or read if it already exists) with the variable's name
+```java
+@Inject
+class TestCommand {
 
+    Terminal main
+    FileConfiguration i18n // a "i18n.yml" will be created
+    def test { Context context ->
+
+    }
+}
+```
 # Default injections
 These are some methods and fields that are injected in every class annotated with `@Inject`
 - `log()` and `debug()`
 - `sync()` and `async()`
+- String.translate() and List<String>.translate() - translate & to § using `ChatColor.translateAlternateColorCodes()`
 # @Inject settings
 You can change some settings of the `@Inject`
 ## priority (optional)
