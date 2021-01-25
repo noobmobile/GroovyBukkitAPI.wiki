@@ -58,7 +58,7 @@ Returns the `CommandSender` who executed the command
 ## Context.player()
 Cast the `CommandSender` to `Player`. If wasn't a player who executed the command (like the Console or Command Block), it'll be throwed a `ContextException`
 ## Context.parseInt(int index), parseDouble(int index), parsePlayer(int index)
-Accept as parameter the index of the argument (like args[0], args[1]). parsePlayer() uses `Bukkit.getPlayer()`. If there's a problem parsing or if no player is found, it'll be throwed a `ContextException`
+Accept as parameter the index of the argument (like args[0], args[1]). `parsePlayer()` uses `Bukkit.getPlayer()`. If there's a problem parsing or if no player is found, it'll be throwed a `ContextException`
 ## Context.parseEnum(int index, Class<T> clazzOfEnum)
 Returns the passed index argument casted as the passed enum
 ```java
@@ -118,7 +118,7 @@ Same for the enum, but it's passed a collection a function that extracts the nam
     def give = { Context context ->
         if (context.argsLenght() == 0){
             context.returning("Use /give <machine type>", "Valid types: " + context.validTypes(machineService.getAllMachines(), {machine -> machine.name}))
-            prints "Valid types: machinetype1, machinetype2, machinetype3..."
+            // prints "Valid types: machinetype1, machinetype2, machinetype3..."
         }
     }
 ```
