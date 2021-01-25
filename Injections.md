@@ -15,7 +15,7 @@ class TestCommand {
 
     Terminal main
     FileConfiguration i18n // a "i18n.yml" will be created
-    def test { Context context ->
+    def test = { Context context ->
 
     }
 }
