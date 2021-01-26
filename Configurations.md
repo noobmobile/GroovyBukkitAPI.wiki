@@ -102,3 +102,11 @@ def arenasByKey = custom.arenas.asMap(Arena, {it.key})
 ```
 The fields doesn't need to be in order of the .yml, but they need to be the same name (case insensitive).
 You don't need to make the constructor, you can just create a `void init()` and it'll be called after the object is instantiated.
+Wants to create a custom converter? No problem.
+### Custom Converters
+```java
+    @CustomConverter({ List<String> strings ->
+        return strings.collect { Serializers.deserializeItem(it) }
+    })
+    List<ItemStack> items
+```
