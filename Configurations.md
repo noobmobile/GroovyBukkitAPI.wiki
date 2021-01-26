@@ -42,7 +42,7 @@ items:
     Amount: 16
 ```
 ```java
-    FileConfiguration teste
+    FileConfiguration teste // teste.yml
 
     def test = { Context context ->
         def player = context.player()
