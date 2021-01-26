@@ -100,3 +100,4 @@ def arena1 = custom.arenas.arena1 as Arena
 def arenas = custom.arenas.asList(Arena)
 def arenasByKey = custom.arenas.asMap(Arena, {it.key})
 ```
+The fields doesn't need to be in order of the .yml, but they need to be the same name (ignores case)
