@@ -50,3 +50,53 @@ items:
         log(teste.items.asList(ItemStack)) // returns a List of ItemStack with it1, it2 and it3
     }
 ```
+# Dynamic Type Casting
+This is a overpowered tool to make your life infinitely easier. As you saw above, I created a type conversor from ConfigurationSection to ItemStack, I had to make it manually. But you can use it automatically and dynamically. See the example:
+```yaml
+arenas:
+  arena1:
+    Name: "&6A beatiful arena"
+    Icon:
+      Material: DIAMOND_SWORD
+      Name: "&6This arena is beatiful"
+    CommandsBlocked:
+      - "/tpa"
+    Location: "0;100;0;arenaworld"
+    NestedObject:
+      Name: "This is a nested object"
+      Description: "A dynamic object inside a dynamic object"
+      Items:
+        it1:
+          Material: STONE
+          Amount: 16
+        it2:
+          Material: DIAMOND_SWORD
+          Name: "&6I'm not really creative with examples"
+```
+```java
+@Inject(iniatialize = false) // must have so GroovyBukkitAPI knows which object is dynamically casted
+class Arena {
+
+    String key
+    String name
+    ItemStack icon
+    List<String> commandsBlocked
+    Location location
+    NestedObject nestedObject
+
+}
+@Inject(iniatialize = false)
+class NestedObject {
+
+    String name
+    String description
+    List<ItemStack> items
+
+}
+```
+```java
+FileConfiguration custom // custom.yml
+def arena1 = custom.arenas.arena1 as Arena
+def arenas = custom.arenas.asList(Arena)
+def arenasByKey = custom.arenas.asMap(Arena, {it.key})
+```
