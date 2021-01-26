@@ -24,4 +24,29 @@ It's where is (supposed to be) all the messages of your plugin. There are some d
 TO DO 
 # Type Casting
 This it's really powerful, using this you can cast `ConfigurationSection`s into you Groovy/Java objects.
-TO DO
+```yaml
+items:
+  it1:
+    Material: DIAMOND_SWORD
+    Name: "&6Powerful Sword"
+    Lore:
+      - "&6Really Cool Sword"
+  it2:
+    Texture: LurionK
+    Name: "&6LurionK's head"
+    Enchantments:
+      - "DURABILITY: 1"
+  it3:
+    Material: STONE
+    Data: 1
+    Amount: 16
+```
+```java
+    FileConfiguration teste
+
+    def test = { Context context ->
+        def player = context.player()
+        player.getInventory().addItem(teste.items.it1 as ItemStack) // automatically cast the teste.items.it1 as a ItemStack
+        log(teste.items.asList(ItemStack)) // returns a List of ItemStack with it1, it2 and it3
+    }
+```
