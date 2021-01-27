@@ -1,5 +1,5 @@
 # Creating Configurations
-Every field with the type of `FileConfiguration` of `YamlConfiguration` (from bukkit) will be instantiated and its file will be generated on our plugin's folder. But there's a differential, a huge one, added by GroovyBukkitAPI. The fields of the yaml configuration will be automatically inserted on the field. See the example:
+Every field with the type of `FileConfiguration` or `YamlConfiguration` (from bukkit) will be instantiated and its file will be generated on our plugin's folder. But there's a differential, a huge one, added by GroovyBukkitAPI. The fields of the yaml configuration will be automatically inserted on the field. See the example:
 
 ```yaml
 messages:
