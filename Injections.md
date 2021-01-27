@@ -25,6 +25,10 @@ These are some methods and fields that are injected in every class annotated wit
 - `log()` and `debug()`
 - `sync()` and `async()`
 - String.translate() and List<String>.translate() - translate & to § using `ChatColor.translateAlternateColorCodes()`
+- String.untranslate() and List<String>.untranslate() - by default, every string that you get of the config will be translated, so if you want it without colors just use this.
+- List.random() - random element from a list (why doesn't groovy already has this?)
+- String as Location - Convert a [String to A Location](https://github.com/noobmobile/GroovyBukkitAPI/wiki/Utils#serializersdeserializelocation) (duh)
+
 # @Inject settings
 You can change some settings of the `@Inject`
 ## priority (optional)
