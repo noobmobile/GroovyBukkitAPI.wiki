@@ -50,13 +50,59 @@ items:
     Amount: 16
 ```
 ```java
-    FileConfiguration teste // teste.yml
+FileConfiguration teste // teste.yml
 
-    def test = { Context context ->
-        def player = context.player()
-        player.getInventory().addItem(teste.items.it1 as ItemStack) // automatically cast the teste.items.it1 as a ItemStack
-        log(teste.items.asList(ItemStack)) // returns a List of ItemStack with it1, it2 and it3
+def test = { Context context ->
+	def player = context.player()
+	player.getInventory().addItem(teste.items.it1 as ItemStack) // automatically cast the teste.items.it1 as a ItemStack
+	log(teste.items.asList(ItemStack)) // returns a List of ItemStack with it1, it2 and it3
+}
+```
+In `ItemStack` you can have the following fields
+```yaml
+item:
+ Material: STONE 
+ Texture: "custom skull texture" // if this field is set, material it's not necessary because it'll be automatically a SKULL_ITEM
+ // all the following fields are optional
+ Data: 1
+ Amount: 16
+ Name: "&6Custom Name"
+ Lore:
+  - "&3Nice lore"
+ Enchantments:
+  - "DAMAGE_ALL: 10"
+ Glow: true
+ // custom fields
+ Commands:
+  - "give $player diamond 64"
+ Slot: 10
+ Chance: 5
+```
+GroovyBukkitField will inject the `Commands` `Slot` and `Chance` fields automatically in your itemstack.
+```java
+def item = config.items.it1 as ItemStack
+// inserted fields:
+item.commands // or item.getCommands()
+item.chance // or item.getChance()
+item.slot // or item.getSlot()
+// inserted methods:
+item.hasSlot()
+item.hasCommands()
+item.hasChance()
+item.test() // returns true if the percent chance happens
+item.execute(player)
+```
+`ItemStack.execute(Player player)`has the following behavior:
+```java
+if (!itemstack.hasChance() || itemstack.test()) {
+    if (itemstack.hasCommands()) {
+        itemstack.getCommands().each {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), it.replace("\$player", player.name))
+        }
+    } else {
+        player.getInventory().addItem(itemstack)
     }
+}
 ```
 # Dynamic Type Casting
 This is a overpowered tool to make your life infinitely easier. As you saw above, I created a type conversor from ConfigurationSection to ItemStack, I had to make it manually. But you can use it automatically and dynamically. See the example:
