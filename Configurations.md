@@ -22,7 +22,14 @@ Configurations can have path if you want: `FileConfiguration language_i18n` will
 # Default Configurations
 ## i18n.yml
 It's where is (supposed to be) all the messages of your plugin. There are some default messages that come with GroovyBukkitAPI.
-TO DO 
+```yaml
+commands:
+  onlyPlayer: "&cThis command is only for players."
+  noPermission: "&cYou don't have permission to do this."
+  invalidNumber: "&cNumber &f\"%s\"&c is invalid."
+  invalidType: "&cType &f\"%s\"&c is invalid."
+  invalidPlayer: "&cPlayer &f\"%s\"&c is invalid or is not online."
+```
 # Type Casting
 This it's really powerful, using this you can cast `ConfigurationSection`s into you Groovy/Java objects.
 ```yaml
