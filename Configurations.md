@@ -18,6 +18,7 @@ messages:
         sender.sendMessage("My favorite number is ${settings.messages.number}")
     }
 ```
+Configurations can have path if you want: `FileConfiguration language_i18n` will generate language/i18n.yml 
 # Default Configurations
 ## i18n.yml
 It's where is (supposed to be) all the messages of your plugin. There are some default messages that come with GroovyBukkitAPI.
