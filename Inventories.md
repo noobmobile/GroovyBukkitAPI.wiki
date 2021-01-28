@@ -32,6 +32,8 @@ items(itemList, {player, item -> player.sendMessage("you clicked on $item.type")
 ```
 ### slots(slots)
 Sets the slots used by `items()` and `scroller()`
+### itemConsumer(closure)
+Handles when a player click on ItemStack `itemConsumer({item, player -> player.sendMessage("clicked on $item.type")})`
 ### handler(closure)
 Handles the `InventoryClickEvent` with a closure.
 ### open(player)
@@ -41,9 +43,17 @@ You can easily create an Scroller Inventory (multiple) pages.
 ```java
 menu("Test Scroller", 36)
 	.scroller()
-	.items(itemList, {player, item -> player.sendMessage("this is a $item.type")})
+	.items(itemList, {item, player-> player.sendMessage("this is a $item.type")})
 	.item(4, new ItemBuilder(Material.DIAMOND).setName("Test Scroller"))
 	.open(player)
 ```
+Scroller methods
+### scroller()
+Enable the scroller mode
+### scrollerPageSlots(previousSlot, nextSlot)
+Sets the slots of the previous page and next page item
+### scrollerPageItems(previousItem, nextItem)
+Same as above but for the previous/next page item
+`slots()` `itemConsumer()` also applies. Call all these before `items()`
 # Inventories from config
 TO DO
