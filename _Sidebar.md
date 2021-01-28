@@ -2,6 +2,7 @@
 * [Services][services]
 * [Injections][injections]
 * [Configurations][configurations]
+* [Inventories](inventories)
 * [Creating commands][commands]
 * [Listening Events][listeners]
 * [Utils][utils]
@@ -12,3 +13,4 @@
 [utils]: https://github.com/noobmobile/GroovyBukkitAPI/wiki/Utils
 [injections]: https://github.com/noobmobile/GroovyBukkitAPI/wiki/Injections
 [configurations]: https://github.com/noobmobile/GroovyBukkitAPI/wiki/Configurations
+[inventories]: https://github.com/noobmobile/GroovyBukkitAPI/wiki/Inventories
