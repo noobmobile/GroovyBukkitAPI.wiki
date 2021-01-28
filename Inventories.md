@@ -25,11 +25,13 @@ Same as above, without the closure
 Sets a list/array of itemstacks in the center of the inventory (center slots: 10..16, 19..25, 28..34)
 ### items(itemstacks, slots)
 Same as above buth with the passed slots
-### items(itemstack, closure)
+### items(itemstacks, closure)
 Same as `items(itemstacks)` and execute a closure with two parameters (player and itemstack)
 ```java
 items(itemList, {player, item -> player.sendMessage("you clicked on $item.type")})
 ```
+### items(itemstacks, orElse)
+If the itemstacks is empty, the ItemStack orElse is added to the list
 ### slots(slots)
 Sets the slots used by `items()` and `scroller()`
 ### itemConsumer(closure)
