@@ -24,6 +24,7 @@ class TestCommand {
 These are some methods and fields that are injected in every class annotated with `@Inject`
 - `log()` and `debug()`
 - `sync()` and `async()`
+- `menu(name, size)` creates a [custom inventory](https://github.com/noobmobile/GroovyBukkitAPI/wiki/Inventories)
 - String.translate() and List<String>.translate() - translate & to § using `ChatColor.translateAlternateColorCodes()`
 - String.untranslate() and List<String>.untranslate() - by default, every string that you get of the config will be translated, so if you want it without colors just use this.
 - List.random() - random element from a list (why doesn't groovy already has this?)
