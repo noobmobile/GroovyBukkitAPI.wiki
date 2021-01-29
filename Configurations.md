@@ -94,15 +94,21 @@ item.execute(player)
 ```
 `ItemStack.execute(Player player)`has the following behavior:
 ```java
-if (!itemstack.hasChance() || itemstack.test()) {
-    if (itemstack.hasCommands()) {
-        itemstack.getCommands().each {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), it.replace("\$player", player.name))
-        }
-    } else {
-        player.getInventory().addItem(itemstack)
-    }
+if (itemstack.hasCommands()) {
+	itemstack.getCommands().each {
+		Bukkit.dispatchCommand(Bukkit.getConsoleSender(), it.replace("\$player", player.name))
+	}
+} else {
+	player.getInventory().addItem(itemstack)
 }
+```
+Chances can  have decimal numbers. You can use it in two ways:
+```java
+def itemstackList = inventories.items.asList(ItemStack)
+// picks a random item based on its chance, always returns one item
+def randomItem = itemstackList.randomItem()
+// returns all items that passed on the chance probability, sometimes can return nothing
+def randomItems = itemstackList.findAll { it.test() } 
 ```
 # Dynamic Type Casting
 This is a overpowered tool to make your life infinitely easier. As you saw above, I created a type conversor from ConfigurationSection to ItemStack, I had to make it manually. But you can use it automatically and dynamically. See the example:
