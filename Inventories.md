@@ -12,6 +12,40 @@ menu(name, size)
 	})
 	.open(player)
 ```
+# Inventories from config
+Another powerful tool from GroovyBukkitAPI.
+```yaml
+arenas:
+  Name: "&5Arenas"
+  Size: 27
+  goToArena:
+    Slot: 10
+    Material: DIAMOND_SWORD
+    Name: "&6Go to Arena"
+  profile:
+    Slot: 11
+    Texture: "{playerName}"
+    Name: "&6You"
+    Lore:
+      - "&7You have killed {playerKills} players."
+  itemTemplate: # if there's no slot, item will be avaliable on inventory.itemTemplate
+    Material: STONE
+    Name: "&6I dont know what i am"
+```
+```java
+    FileConfiguration inventories
+
+    def test = { Context context ->
+        def player = context.player()
+        def inventory = inventories.arenas.asInventory(
+                goToArena: { clicker -> clicker.sendMessage("going to the arena") },
+                profile: { clicker -> clicker.sendMessage("yeah this is you") },
+                "{playerName}": player.name, "{playerKills}": player.getStatistic(Statistic.MOB_KILLS))
+        inventory.item(16, inventory.itemTemplate, { clicker -> clicker.sendMessage("this is a template") })
+        inventory.open(player)
+}
+```
+We use `ConfigurationSection.asInventory()` passing as a Map<String, Object>. The map contains all the placeholders we use, like `{playerName}` and `{playerKills}` and the `Closures ` that are called when a player clicks in a item.
 ## All methods
 ### item(slot, itemstack, closure)
 Sets an item on the inventory and execute a closure when a player clicks it
@@ -57,37 +91,3 @@ Sets the slots of the previous page and next page item
 ### scrollerPageItems(previousItem, nextItem)
 Same as above but for the previous/next page item
 `slots()` `itemConsumer()` also applies. Call all these before `items()`
-# Inventories from config
-Another powerful tool from GroovyBukkitAPI.
-```yaml
-arenas:
-  Name: "&5Arenas"
-  Size: 27
-  goToArena:
-    Slot: 10
-    Material: DIAMOND_SWORD
-    Name: "&6Go to Arena"
-  profile:
-    Slot: 11
-    Texture: "{playerName}"
-    Name: "&6You"
-    Lore:
-      - "&7You have killed {playerKills} players."
-  itemTemplate: # if there's no slot, item will be avaliable on inventory.itemTemplate
-    Material: STONE
-    Name: "&6I dont know what i am"
-```
-```java
-    FileConfiguration inventories
-
-    def test = { Context context ->
-        def player = context.player()
-        def inventory = inventories.arenas.asInventory(
-                goToArena: { clicker -> clicker.sendMessage("going to the arena") },
-                profile: { clicker -> clicker.sendMessage("yeah this is you") },
-                "{playerName}": player.name, "{playerKills}": player.getStatistic(Statistic.MOB_KILLS))
-        inventory.item(16, inventory.itemTemplate, { clicker -> clicker.sendMessage("this is a template") })
-        inventory.open(player)
-}
-```
-We use `ConfigurationSection.asInventory()` passing as a Map<String, Object>. The map contains all the placeholders we use, like {playerName} and {playerKills} and the Closures that are called when a player clicks in a item.
