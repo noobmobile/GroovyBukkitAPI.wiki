@@ -85,6 +85,50 @@ menu("Test Scroller", 36)
 	.item(4, new ItemBuilder(Material.DIAMOND).setName("Test Scroller"))
 	.open(player)
 ```
+#### Scroller from config
+```yaml
+scrollerTest:
+  Name: "&2Scroller Test"
+  Size: 36
+  it1:
+    Slot: 31
+    Material: BARRIER
+    Name: "&cClose"
+  itScroller: # template item
+    Material: STONE # gonna be changed later
+    Name: "&6I'm {materialName}"
+  Scroller: # this whole section is optional, if not provided it'll be used the default settings
+    Slots: 11,12,13,14,15
+    PreviousPage:
+      Slot: 9
+      Material: STAINED_CLAY
+      Data: 14
+      Name: "&aPage <page>"
+    NextPage:
+      Slot: 17
+      Material: STAINED_CLAY
+      Data: 5
+      Name: "&aPage <page>"
+```
+```java
+    FileConfiguration inventories
+
+    def test = { Context context ->
+        def player = context.player()
+        InventoryHandler inventory = inventories.scrollerTest.asInventory(it1: { clicker -> clicker.closeInventory() })
+        inventory.items(Material.values()
+                .findAll { it.isSolid() }
+                .collect {
+                    new ItemBuilder(inventory.itScroller.clone())
+                            .setType(it)
+                            .editPlaceholders("{materialName}": it.name().toLowerCase())
+                            .build()
+                }
+        )
+        inventory.itemConsumer({ item, clicker -> clicker.sendMessage("clicked on $item.type") })
+        inventory.open(player)
+    }
+```
 Scroller methods
 ### scroller()
 Enable the scroller mode
