@@ -47,7 +47,7 @@ arenas:
         inventory.open(player)
 }
 ```
-We use `ConfigurationSection.asInventory()` passing as a Map<String, Object>. The map contains all the placeholders we use, like `{playerName}` and `{playerKills}` and the `Closures ` that are called when a player clicks in a item.
+We use `ConfigurationSection.asInventory()` passing as a `Map<String, Object>`. The map contains all the placeholders we use, like `{playerName}` and `{playerKills}` and the `Closures ` that are called when a player clicks in a item.
 ## All methods
 ### item(slot, itemstack, closure)
 Sets an item on the inventory and execute a closure when a player clicks it
