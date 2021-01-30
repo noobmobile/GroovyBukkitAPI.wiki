@@ -31,6 +31,8 @@ arenas:
   itemTemplate: # if there's no slot, item will be avaliable on inventory.itemTemplate
     Material: STONE
     Name: "&6I dont know what i am"
+    Lore:
+     - "&7how are you {playerName}?"
 ```
 ```java
     FileConfiguration inventories
@@ -41,7 +43,7 @@ arenas:
                 goToArena: { clicker -> clicker.sendMessage("going to the arena") },
                 profile: { clicker -> clicker.sendMessage("yeah this is you") },
                 "{playerName}": player.name, "{playerKills}": player.getStatistic(Statistic.MOB_KILLS))
-        inventory.item(16, inventory.itemTemplate, { clicker -> clicker.sendMessage("this is a template") })
+        inventory.item(16, inventory.itemTemplate.editPlaceholders("{playerName}": player.name), { clicker -> clicker.sendMessage("this is a template") })
         inventory.open(player)
 }
 ```
