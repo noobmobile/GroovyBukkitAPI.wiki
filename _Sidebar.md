@@ -3,7 +3,7 @@
 * [Injections][injections]
 * [Configurations][configurations]
 * [Inventories](inventories)
-* [Databases](databases)
+* [Databases](database)
 * [Creating commands][commands]
 * [Listening Events][listeners]
 * [Utils][utils]
@@ -15,4 +15,4 @@
 [injections]: https://github.com/noobmobile/GroovyBukkitAPI/wiki/Injections
 [configurations]: https://github.com/noobmobile/GroovyBukkitAPI/wiki/Configurations
 [inventories]: https://github.com/noobmobile/GroovyBukkitAPI/wiki/Inventories
-[databases]: https://github.com/noobmobile/GroovyBukkitAPI/wiki/Database
+[database]: https://github.com/noobmobile/GroovyBukkitAPI/wiki/Database
