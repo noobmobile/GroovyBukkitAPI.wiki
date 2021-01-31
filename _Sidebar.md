@@ -15,4 +15,4 @@
 [injections]: https://github.com/noobmobile/GroovyBukkitAPI/wiki/Injections
 [configurations]: https://github.com/noobmobile/GroovyBukkitAPI/wiki/Configurations
 [inventories]: https://github.com/noobmobile/GroovyBukkitAPI/wiki/Inventories
-[databases]: https://github.com/noobmobile/GroovyBukkitAPI/wiki/Databases
+[databases]: https://github.com/noobmobile/GroovyBukkitAPI/wiki/Database
