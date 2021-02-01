@@ -25,10 +25,12 @@ These are some methods and fields that are injected in every class annotated wit
 - `log()` and `debug()`
 - `sync()` and `async()`
 - `menu(name, size)` creates a [custom inventory](https://github.com/noobmobile/GroovyBukkitAPI/wiki/Inventories)
-- String.translate() and List<String>.translate() - translate & to § using `ChatColor.translateAlternateColorCodes()`
-- String.untranslate() and List<String>.untranslate() - by default, every string that you get of the config will be translated, so if you want it without colors just use this.
-- List.random() - random element from a list (why doesn't groovy already has this?)
-- String as Location - Convert a [String to A Location](https://github.com/noobmobile/GroovyBukkitAPI/wiki/Utils#serializersdeserializelocation) (duh)
+- `String.translate()` and `List<String>.translate()` - translate & to § using `ChatColor.translateAlternateColorCodes()`
+- `String.untranslate()` and `List<String>.untranslate()` - by default, every string that you get of the config will be translated, so if you want it without colors just use this.
+- `List.random()` - random element from a list (why doesn't groovy already has this?)
+- `ItemStack.edit()` . edits item meta e.g.: `item.edit({ItemMeta meta -> meta.setDisplayName("test")})`
+- `ItemStack.editPlaceholders()` - edits item's name, lore and skull owner with placeholders e.g.: `item.editPlaceholders("{playerName}": player.name)`
+- `String as Location` - Convert a [String to A Location](https://github.com/noobmobile/GroovyBukkitAPI/wiki/Utils#serializersdeserializelocation) (duh)
 
 # @Inject settings
 You can change some settings of the `@Inject`
