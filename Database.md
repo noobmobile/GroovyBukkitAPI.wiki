@@ -35,6 +35,30 @@ def onBreak = { BlockBreakEvent e ->
         user.save()
     }
 ```
+# Converters
+GroovyBukkitAPI automatically provides to you the following converters:
+* `ItemStack`
+* `Location`
+* `Map`
+
+So you don't need to use [`@Convert` from javax](https://www.baeldung.com/jpa-attribute-converters). But if you want to use, no problems, nOrm will handle to you.
+```java
+@Entity
+@Inject
+@Table(name = "groovyusers")
+class User {
+
+    @Id
+    String name
+    int blocks
+    Map<String, Integer> kills
+    Location lastSeen
+    @Convert(converter = MyAttributeConverter.class)
+    CustomThing
+
+}
+
+```
 # Database config
 It'll be generated a database.yml with the following configurations:
 ```yaml
