@@ -54,7 +54,7 @@ class User {
     Map<String, Integer> kills
     Location lastSeen
     @Convert(converter = MyAttributeConverter.class)
-    CustomThing
+    CustomThing customThing
 
 }
 
