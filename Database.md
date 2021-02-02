@@ -22,7 +22,7 @@ class User {
 
 ```
 # Method Injections
-GroovyBukkitAPI already injects to you the following methods in your domain objects:
+GroovyBukkitAPI already injects to you the following methods into your domain objects:
 - `MyObject.findByProperty()` e.g.: `User.findByName(name)`
 - `MyObject.findAllByProperty()` eg: `User.findAllByBlocks(blocks)`
 - `MyObject.findAll()` eg: `User.findAll()`
