@@ -1,5 +1,5 @@
 # Databases
-GroovyBukkitAPI uses `EbeanServer` from Bukkit. Just call `useDatabase()` on your `enable()` and you'll be ready to use it.
+GroovyBukkitAPI uses [norm](https://github.com/dieselpoint/norm). Just call `useDatabase()` on your `enable()` and you'll be ready to use it.
 ```java
 @Entity
 @Inject
@@ -7,7 +7,6 @@ GroovyBukkitAPI uses `EbeanServer` from Bukkit. Just call `useDatabase()` on you
 class User {
 
     @Id
-    int id
     String name
     int blocks
 
@@ -15,23 +14,12 @@ class User {
 ```
 ```java
   def onBreak = { BlockBreakEvent e ->
-        def user = main.database.find(User.class).where().ieq("name", e.player.name).findUnique() ?: new User(name: e.player.name)
+        def user = main.database().where("name=?", e.player.name).first(User)
         user.setBlocks(user.getBlocks() + 1)
         e.player.sendMessage("$user.blocks")
-        main.database.save(user)
+        main.database().upsert(user)
     }
 
-```
-# Database config
-It'll be generated a database.yml with the following configurations:
-```yaml
-database:
-  type: MYSQL // Avaliable: SQLITE, MYSQL
-  host: localhost
-  port: '3306'
-  user: admin
-  password: ''
-  database: test
 ```
 # Method Injections
 GroovyBukkitAPI already injects to you the following methods in your domain objects:
@@ -46,4 +34,15 @@ def onBreak = { BlockBreakEvent e ->
         e.player.sendMessage("$user.blocks")
         user.save()
     }
+```
+# Database config
+It'll be generated a database.yml with the following configurations:
+```yaml
+database:
+  type: MYSQL // Avaliable: SQLITE, MYSQL
+  host: localhost
+  port: '3306'
+  user: admin
+  password: ''
+  database: test
 ```
