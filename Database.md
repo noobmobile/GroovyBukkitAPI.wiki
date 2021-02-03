@@ -33,6 +33,7 @@ GroovyBukkitAPI already injects to you the following methods into your domain ob
 ```java
 User.topKills() // order by kills desc, no limit
 User.top10Kills() // order by kills, desc, limit 10
+User.top50AscKills() // order by kills, asc, limit 50
 User.order20AscByDeaths() // order by deaths, asc, limit 20
 User.orderByAscDeaths() // order by deaths, asc, no limit
 ```
