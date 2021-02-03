@@ -28,8 +28,14 @@ GroovyBukkitAPI already injects to you the following methods into your domain ob
 - `MyObject.findAll()` e.g.: `User.findAll()`
 - `MyObject.save()` e.g.: `user.save()`
 - `MyObject.delete()` e.g.: `user.delete()`
-- `MyObject.topXProperty()` e.g.: `User.top10Kills()` `User.order20AscByDeaths()` `User.orderBy50Blocks()` `User.topDescKills()` pseudo-[regex](https://regex101.com/r/9h8bcv/1): `(top|order|orderBy)(number?)(asc|desc?)(by?)(property)`
-(if no number is specificied, default is 10, if Desc or Asc is specificied, default is Desc)
+- `MyObject.topXProperty()` pseudo-[regex](https://regex101.com/r/9h8bcv/1): `(top|order|orderBy)(number?)(asc|desc?)(by?)(property)`
+(if Desc or Asc is specificied, default is Desc) e.g:
+```java
+User.topKills() // order by kills desc, no limit
+User.top10Kills() // order by kills, desc, limit 10
+User.order20AscByDeaths() // order by deaths, asc, limit 20
+User.orderByAscDeaths() // order by deaths, asc, no limit
+```
 ```java
 def onBreak = { BlockBreakEvent e ->
         def user = User.findByName(e.player.name) ?: new User(name: e.player.name)
