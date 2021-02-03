@@ -24,9 +24,12 @@ class User {
 # Method Injections
 GroovyBukkitAPI already injects to you the following methods into your domain objects:
 - `MyObject.findByProperty()` e.g.: `User.findByName(name)`
-- `MyObject.findAllByProperty()` eg: `User.findAllByBlocks(blocks)`
-- `MyObject.findAll()` eg: `User.findAll()`
-- `MyObject.save()` eg: `User.save()`
+- `MyObject.findAllByProperty()` e.g.: `User.findAllByBlocks(blocks)`
+- `MyObject.findAll()` e.g.: `User.findAll()`
+- `MyObject.save()` e.g.: `user.save()`
+- `MyObject.delete()` e.g.: `user.delete()`
+- `MyObject.topXProperty()` e.g.: `User.top10Kills()` `User.order20AscByDeaths()` `User.orderBy50Blocks()` `User.topDescKills()` pseudo-[regex](https://regex101.com/r/9h8bcv/1): `(top|order|orderBy)(number?)(asc|desc?)(by?)(property)`
+(if no number is specificied, default is 10, if Desc or Asc is specificied, default is Desc)
 ```java
 def onBreak = { BlockBreakEvent e ->
         def user = User.findByName(e.player.name) ?: new User(name: e.player.name)
