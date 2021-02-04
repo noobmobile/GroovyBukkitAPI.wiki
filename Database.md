@@ -45,6 +45,7 @@ def onBreak = { BlockBreakEvent e ->
         user.save()
     }
 ```
+Be careful to call all these methods in async.
 # Converters
 GroovyBukkitAPI automatically provides to you the following converters:
 * `ItemStack`
