@@ -80,3 +80,45 @@ database:
   password: ''
   database: test
 ```
+# Cache
+It's not recommended query/update database all time, specially on Bukkit, where we have 20 ticks per second (this can lead to thousands of database operations easily)
+```java
+@ToString
+@Entity
+@Inject
+@Table(name = "groovymachines")
+class Machine {
+
+    @CacheOptions(loadAllOnEnable = true, saveAllOnDisable = true)
+    static final Cache<Location, Machine> CACHE = new Cache<>(Machine, { it.location })
+
+    @Id
+    Location location
+    String owner
+    int timesClicked
+
+
+}
+```
+```java
+ def onInteract = { PlayerInteractEvent e ->
+        if (!e.hasBlock()) return
+        if (!e.hasItem() || e.getItem().getType() != Material.STICK) return
+        def clicked = e.getClickedBlock().getLocation()
+        def player = e.player
+        def machine = Machine.CACHE.getCached(clicked)
+                ?: new Machine(owner: player.name, location: clicked)
+        machine.timesClicked++
+        player.sendMessage("$machine")
+        machine.cache() // if not cached, cache it
+    }
+```
+## Cache Options
+First, let's explain the `Cache` constructor:
+`static final Cache<Location, Machine> CACHE = new Cache<>(Machine, { it.location })`
+The first parameter it's our domain object class, the second one is its key.
+`@CacheOptions`
+- `loadAllOnEnable()` - load all objects into cache on `onEnable()`, default false
+- `saveAllOnDisable()` - save all cached objects on `onDisable()`, default true
+- `autoSave()` - save all cached objects periodically, default true
+- `autoSaveDelay()` - the delay of our autosave in minutes, default 30
