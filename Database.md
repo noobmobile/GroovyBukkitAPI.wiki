@@ -123,3 +123,5 @@ The first parameter it's our domain object class, the second one is its key.
 - `saveAllOnDisable()` - save all cached objects on `onDisable()`, default true
 - `autoSave()` - save all cached objects periodically, default true
 - `autoSaveDelay()` - the delay of our autosave in minutes, default 30
+- `loadOnJoin()` - load a object into cache if is found a object with the key being the player's name, default false (ONLY FOR PLAYERS) (Useful for `User`)
+- `saveOnQuit()` - same as above, default false
